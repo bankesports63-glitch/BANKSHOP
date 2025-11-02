@@ -1,0 +1,9 @@
+{
+  "store": {
+    "name": "BANKSHOP",
+    "promptpay": "082186781",
+    "phone": "082-186-781",
+    "line": "@bankshop"
+  },
+  "notes": "Edit data/products.json to update items. Open index.html with Live Server in VS Code."
+}

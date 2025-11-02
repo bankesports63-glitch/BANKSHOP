@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="th">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>BANKSHOP - รองเท้าฟุตซอล</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="container">
+            <div class="logo"><a href="index.html">BANKSHOP</a></div>
+            <div class="search">
+                <input id="search" placeholder="ค้นหารองเท้า ตัวอย่าง: 'Breaker Pro'">
+            </div>
+            <div class="actions">
+                <button id="openCart">ตะกร้า (<span id="cartCount">0</span>)</button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="mainnav">
+        <div class="container">
+            <a href="index.html">หน้าแรก</a>
+            <a href="#main-content">สินค้า</a> 
+            <a href="#">โปรโมชั่น</a> 
+            <a href="#">ติดต่อ</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="slides">
+            <img src="https://marketplace.canva.com/EAGRElK-dy4/1/0/1600w/canva-blue-modern-gradient-sport-video-r2fyv5kshxw.jpg" alt="สนามฟุตซอล" class="active">
+            <img src="https://scontent.fbkk17-1.fna.fbcdn.net/v/t39.30808-6/517584655_1066021539003092_4612252443441929589_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=86c6b0&_nc_ohc=5U3AADufKUsQ7kNvwGFhks8&_nc_oc=AdnurBV2zf6uZWi1hCtfOtWQhr5BWqrKkAcdit5B7BwZlwMmMLqatJGJdO8h0lBWJGU&_nc_zt=23&_nc_ht=scontent.fbkk17-1.fna&_nc_gid=uHDvJfBQB7UIJzH5LFSrBg&oh=00_AfhOEGFopv0eWKA6P6YymY6Z5lLNzLP5RZndBKkLMlYJyQ&oe=690D3E86" alt="แอคชั่นฟุตซอล" >
+            <img src="https://scontent.fbkk17-1.fna.fbcdn.net/v/t39.30808-6/571124114_1152644723674106_1932834394978622953_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=cc71e4&_nc_ohc=K7T0zH_dF1YQ7kNvwHypRRM&_nc_oc=AdlH-589_jcPpjiZCF1RC_0NXJjl0rmKvTw9_t91YVQ0JpopXv_ErntE1cVSuKshssU&_nc_zt=23&_nc_ht=scontent.fbkk17-1.fna&_nc_gid=CUJEMloLknnE0cjej1dMCg&oh=00_Afj4s5u4_MjceBoLWdDfeWMueRZLACBmBadXq8_hv0SEqg&oe=690D3463" alt="ลูกฟุตบอลและรองเท้า" >
+        </div>
+    </section>
+
+    <main class="container" id="main-content"> 
+        <aside class="sidebar">
+            <h3>กรองสินค้า</h3>
+            <label>แบรนด์</label>
+            <select id="brandFilter"><option value="">ทุกแบรนด์</option></select>
+            <label>ราคา</label>
+            <select id="priceFilter">
+                <option value="">ทุกราคา</option>
+                <option value="0-1000">ต่ำกว่า 1,000</option>
+                <option value="1001-2000">1,001 - 2,000</option>
+                <option value="2001-99999">มากกว่า 2,000</option>
+            </select>
+            <label>เรียง</label>
+            <select id="sortBy">
+                <option value="new">ล่าสุด</option>
+                <option value="price-asc">ราคาต่ำ → สูง</option>
+                <option value="price-desc">ราคาสูง → ต่ำ</option>
+                <option value="name-asc">ชื่อ (ก-ฮ)</option>
+            </select>
+        </aside>
+
+        <section class="catalog">
+            <div id="productGrid" class="grid">
+                </div>
+             <div id="noProductFound" class="hidden" style="padding: 20px; text-align: center;">
+                ไม่พบสินค้าที่ตรงกับเงื่อนไขการค้นหา/กรอง
+            </div>
+        </section>
+    </main>
+
+    <div id="productModal" class="modal hidden">
+        <div class="modal-content">
+            <button id="closeProduct" class="close">X</button>
+            <div class="modal-body">
+                <div class="modal-left"><img id="modalImg" src="" alt="รูปภาพสินค้า"></div>
+                <div class="modal-right">
+                    <h2 id="modalTitle"></h2>
+                    <div id="modalPrice" class="price"></div>
+                    <p id="modalDesc"></p>
+                    <div class="meta"><span id="modalStock"></span> | SKU: <span id="modalSKU"></span></div>
+                    <div class="actions">
+                        <input type="number" id="qty" value="1" min="1" style="width:80px;">
+                        <button id="addToCartBtn" class="btn">ใส่ตะกร้า</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="cartModal" class="modal hidden">
+        <div class="modal-content">
+            <button id="closeCart" class="close">X</button>
+            <h2>ตะกร้าสินค้า</h2>
+            <div id="cartItems"></div>
+            <div class="cart-footer">
+                <div>รวม: <strong id="cartTotal">0</strong> บาท</div>
+                <button id="checkoutBtn" class="btn">ชำระด้วย PromptPay</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="checkoutModal" class="modal hidden">
+        <div class="modal-content">
+            <button id="closeCheckout" class="close">X</button>
+            <h2>ชำระด้วย PromptPay</h2>
+            <p>PromptPay: <strong>082186781</strong></p>
+            <p>โทร: <strong>082-186-781</strong> | LINE: <strong>@bankshop</strong></p>
+            <p>ยอดที่ต้องชำระ: <strong id="checkoutAmount">0</strong> บาท</p>
+            <p>สแกน QR หรือโอน แล้วส่งสลิปมาที่ LINE</p>
+            <button id="confirmPaid" class="btn">แจ้งชำระ (ส่งสลิป)</button>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div>© BANKSHOP</div>
+            <div>ติดต่อ: 082-186-781 | LINE: @bankshop</div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
